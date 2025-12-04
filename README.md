@@ -21,10 +21,9 @@ bayesian-bike-sharing/
 ├── notebooks/                              
 │   └── bicicletas-en-seul-bayesiano.ipynb                      # Notebook del trabajo                    
 ├── docs/                             
-│   └── Presentación — Modelado bayesiano y aplicaciones.pdf    # Presentación expositiva completa del Trabajo Final
+│   └── Presentación — Modelado bayesiano y aplicaciones.pdf    # Presentación expositiva completa del Trabajo Final (Ref. parte 2.A)
 ├── data/                              
-│   └── SeoulBikeData.csv                                       # Dataset original (licenciado bajo CC BY 4.0)                     
-├── plots/                                                      # Gráficos exportados del análisis    
+│   └── SeoulBikeData.csv                                       # Dataset original (licenciado bajo CC BY 4.0)                        
 ```
 
 ## Dataset
@@ -33,10 +32,10 @@ El dataset utilizado es [Seoul Bike Sharing Demand](https://archive.ics.uci.edu/
 > **Licencia:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)  
 
 Variables principales:
-- rented_bike_count (objetivo)
-- hour (codificada con armónicas de 24h y 12h)
-- temperature (polinomio cúbico)
-- seasons, holiday, functioning_day
+- `rented_bike_count` (objetivo)
+- `hour` (codificada con armónicas de 24h y 12h)
+- `temperature` (polinomio cúbico)
+- `seasons`, `holiday`, `functioning_day`
 
 ## Modelo Bayesiano
 
@@ -48,20 +47,20 @@ Variables principales:
 
 ### Features incluidas
 
-**Armónicas temporales (para capturar el ciclo AM/PM):**
+- **Armónicas temporales (para capturar el ciclo AM/PM):**
 
-- sin(2π·hour/24), cos(2π·hour/24)  
-- sin(2π·hour/12), cos(2π·hour/12)
+  - sin(2π·hour/24), cos(2π·hour/24)  
+  - sin(2π·hour/12), cos(2π·hour/12)
 
-**Temperatura (no lineal):**
+- **Temperatura (no lineal):**
 
-- temperatura estandarizada  
-- temperatura²  
-- temperatura³  
+  - temperatura estandarizada  
+  - temperatura²  
+  - temperatura³  
 
-**Efectos estacionales:**
-- Modelo con **dummies**
-- Modelo **jerárquico** (medias de estaciones agrupadas)
+- **Efectos estacionales:**
+  - Modelo con **dummies**
+  - Modelo **jerárquico** (medias de estaciones agrupadas)
 
 ### Muestreo
 
@@ -74,31 +73,32 @@ Debido a problemas de memoria con el muestreador NUTS estándar, se utilizó:
 
 ## Comparación de modelos
 
-Los modelos bayesianos fueron evaluados mediante **LOO (Leave-One-Out cross-validation)** para comparar variantes del GLM Negativo Binomial.
+Se evaluaron múltiples variantes del GLM NB mediante **LOO**:
 
-Se ajustaron las siguientes versiones:
-1. NB + 1 armónica + T
-2. NB + 2 armónicas + T
-3. NB + 2 armónicas + T³
+1. NB + 1 armónica + temperatura lineal
+2. NB + 2 armónicas + temperatura lineal
+3. NB + 2 armónicas + temperatura cúbica (T³)
 4. NB + 2 armónicas + T³ + estaciones (dummies) 
 5. NB + 2 armónicas + T³ + estaciones (jerárquico)
 
-### Conclusiones clave del análisis
+### Conclusiones principales
 
-- **El modelo base NB con dos armónicas + temperatura cúbica (NB 2H + T³)** fue el mejor entre todos los GLM probados.
-- Al incluir las estaciones del año:
-  - Los modelos **con dummies** y **jerárquico** mostraron un desempeño **estadísticamente indistinguible** según LOO  
-    (la diferencia en el ∆elpd_loo fue menor que su error estándar).
-  - Debido a su **simplicidad e interpretabilidad**, se eligió la versión **con dummies**.
-- El patrón estacional estimado (Primavera como categoría base) mostró:
-  - **Otoño:** incremento relativo en la demanda.
-  - **Verano:** incremento relativo en la demanda.
-  - **Invierno:** disminución clara respecto a Primavera.
-- El patrón horario exhibió:
-  - Un **primer pico** alrededor de las **10–11 h**.
-  - Un **segundo pico** vespertino.
-  - Un **valle nocturno pronunciado**, coherente con la actividad real del sistema.
-- Se confirmó la **sobredispersión** en los datos (α ≈ 2.6), justificando la elección de la Binomial Negativa.
+- **El mejor modelo fue NB 2H + T³** entre todas las variantes probadas.
+- Al incluir estaciones:
+  - Los modelos **con dummies** y **jerárquico** fueron **indistinguibles por LOO**  
+    (∆elpd_loo < error estándar).
+  - Se seleccionó el modelo **con dummies** por simplicidad e interpretabilidad.
+
+### Resultados destacados
+- **Sobredispersión confirmada:** α ≈ 2.6  
+- **Patrón estacional (Primavera como base):**
+  - **Otoño:** mayor demanda  
+  - **Verano:** mayor demanda  
+  - **Invierno:** menor demanda  
+- **Patrón horario:**
+  - Pico fuerte alrededor de **10–11 h**  
+  - Segundo pico hacia la tarde  
+  - Valle nocturno pronunciado
 
 ## Créditos
 
