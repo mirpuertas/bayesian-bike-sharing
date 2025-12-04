@@ -21,10 +21,9 @@ bayesian-bike-sharing/
 ├── notebooks/                              
 │   └── bicicletas-en-seul-bayesiano.ipynb                      # Notebook del trabajo                    
 ├── docs/                             
-│   └── Presentación — Modelado bayesiano y aplicaciones.pdf    # Presentación expositiva completa del Trabajo Final
+│   └── Presentación — Modelado bayesiano y aplicaciones.pdf    # Presentación expositiva completa del Trabajo Final (Ref. parte 2.A)
 ├── data/                              
-│   └── SeoulBikeData.csv                                       # Dataset original (licenciado bajo CC BY 4.0)                     
-├── plots/                                                      # Gráficos exportados del análisis    
+│   └── SeoulBikeData.csv                                       # Dataset original (licenciado bajo CC BY 4.0)                        
 ```
 
 ## Dataset
