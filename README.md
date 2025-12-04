@@ -47,20 +47,20 @@ Variables principales:
 
 ### Features incluidas
 
-**Armónicas temporales (para capturar el ciclo AM/PM):**
+- **Armónicas temporales (para capturar el ciclo AM/PM):**
 
-- sin(2π·hour/24), cos(2π·hour/24)  
-- sin(2π·hour/12), cos(2π·hour/12)
+  - sin(2π·hour/24), cos(2π·hour/24)  
+  - sin(2π·hour/12), cos(2π·hour/12)
 
-**Temperatura (no lineal):**
+- **Temperatura (no lineal):**
 
-- temperatura estandarizada  
-- temperatura²  
-- temperatura³  
+  - temperatura estandarizada  
+  - temperatura²  
+  - temperatura³  
 
-**Efectos estacionales:**
-- Modelo con **dummies**
-- Modelo **jerárquico** (medias de estaciones agrupadas)
+- **Efectos estacionales:**
+  - Modelo con **dummies**
+  - Modelo **jerárquico** (medias de estaciones agrupadas)
 
 ### Muestreo
 
