@@ -1,4 +1,4 @@
-# 🚲 Modelado Bayesiano de la Demanda de Bicicletas en Seúl (PyMC + NUTPIE)
+# 🚲 Modelado bayesiano de la demanda de bicicletas en Seúl (PyMC + NUTPIE)
 
 Este proyecto extiende un [análisis previo](https://github.com/mirpuertas/seoul-bike-demand)  incorporando un **modelo bayesiano de regresión Binomial Negativa** para explicar la demanda horaria de bicicletas públicas en Seúl. Utiliza **armónicas temporales**, un **polinomio cúbico para la temperatura**, y muestreo eficiente mediante **NUTPIE (sampler en Rust)**.
 
